@@ -445,14 +445,18 @@ const ALBUM_CONFIG = {
   instagramHandle: "@nosduhmc",
   instagramUrl: "https://instagram.com/nosduhmc",
 
-  // 2) FAIXAS — TROQUE títulos, feats, durações e URLs pelos reais.
+  // 2) FAIXAS — títulos, feats, produtores, durações e URLs.
   //    previewUrl vazio = demonstração com som sintetizado (0:45).
+  //    duration vazio = duração não exibida (ainda não informada).
   tracks: [
-    { title: "Título da Faixa 1", feat: "",        duration: "3:12", previewUrl: "", fullUrl: "" },
-    { title: "Título da Faixa 2", feat: "Conv.",   duration: "2:58", previewUrl: "", fullUrl: "" },
-    { title: "Título da Faixa 3", feat: "",        duration: "3:40", previewUrl: "", fullUrl: "" },
-    { title: "Título da Faixa 4", feat: "Conv.",   duration: "3:05", previewUrl: "", fullUrl: "" },
-    { title: "Título da Faixa 5", feat: "",        duration: "4:01", previewUrl: "", fullUrl: "" }
+    { title: "Escureceu na avenida", feat: "", prod: "HUDY13F", duration: "", previewUrl: "", fullUrl: "" },
+    { title: "Com ferro fere", feat: "", prod: "HKNG / HUDY / NOSDUH", duration: "", previewUrl: "", fullUrl: "" },
+    { title: "Isolamento", feat: "", prod: "LITHIUM / NOSDUH", duration: "", previewUrl: "", fullUrl: "" },
+    { title: "Anota a placa", feat: "", prod: "LITHIUM / NOSDUH", duration: "", previewUrl: "", fullUrl: "" },
+    { title: "Duas da manhã", feat: "", prod: "K.G MIKE / VIKAYD / NOSDUH", duration: "", previewUrl: "", fullUrl: "" },
+    { title: "Carta pro desespero", feat: "", prod: "VIKAYD", duration: "", previewUrl: "", fullUrl: "" },
+    { title: "FLAGRA, EXPLANOU", feat: "DANDAROS", prod: "LPSS / NOSDUH / DANDAROS", duration: "", previewUrl: "", fullUrl: "" },
+    { title: "Tá na cabeça delas / O que esses cara fazem", feat: "EBONS (Nosduh / BTN Sound)", prod: "HKNG", duration: "", previewUrl: "", fullUrl: "" }
   ],
 
   // Plataformas de pré-save / streaming. url "#" = link em breve.
@@ -565,7 +569,8 @@ ALBUM_CONFIG.tracks.forEach((t, i) => {
       '<svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>' +
     '</span>' +
     '<span><h3>' + t.title + (t.feat ? ' <em>· feat. ' + t.feat + '</em>' : '') + '</h3>' +
-    '<span class="meta"><span>' + t.duration + '</span>' +
+    '<span class="meta">' + (t.prod ? '<span>PROD. ' + t.prod + '</span>' : '') +
+    (t.duration ? '<span>' + t.duration + '</span>' : '') +
     '<span class="tag">' + (mode === "pre" ? "PRÉVIA 0:45" : "COMPLETA") + '</span></span></span>';
   li.addEventListener("click", () => onTrackClick(i));
   li.addEventListener("keydown", e => {
